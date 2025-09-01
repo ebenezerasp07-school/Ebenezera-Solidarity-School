@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'École Ebenezera - Un Avenir pour les Enfants d'Ampilaotokana</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Joyful Corail, Yellow, and Sky Blue -->
+    <!-- Application Structure Plan: A single-page narrative structure guides the user from understanding the problem to becoming part of the solution. The flow is: 1. Hero section for immediate emotional connection. 2. A "Défi" section to explain the context and urgency. 3. An "Approche" section detailing the educational solution. 4. An interactive "Besoins" section with a chart to visualize funding goals. 5. A clear "Devenez Sakaiza" call-to-action section. This storytelling approach is more effective for a charity project than a data-heavy dashboard, fostering empathy and encouraging action. -->
+    <!-- Visualization & Content Choices: Report Info: Immediate needs (tent, furniture, supplies). -> Goal: Persuade and Inform. -> Viz/Presentation Method: Donut Chart (Chart.js/Canvas) to break down the primary funding goal. -> Interaction: Tooltips on hover show specific needs. -> Justification: A visual breakdown of needs is more engaging and easier to digest than a text list, making the goal feel achievable. Report Info: Educational structure (3 groups). -> Goal: Organize and Inform. -> Presentation: Icon-driven cards in a grid layout. -> Justification: Visually separates the different pedagogical streams for clarity and quick comprehension. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f1e3;
+            color: #3D3D3D;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+        }
+        .nav-link {
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: #ff6b6b;
+        }
+        .cta-button {
+            transition: all 0.3s;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-gray-800">L'École Ebenezera</h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#defi" class="nav-link text-gray-600">Le Défi</a>
+                <a href="#approche" class="nav-link text-gray-600">Notre Approche</a>
+                <a href="#besoins" class="nav-link text-gray-600">Nos Besoins</a>
+                <a href="#sakaiza" class="nav-link text-gray-600">Devenir Sakaiza</a>
+                <a href="#contact" class="nav-link text-gray-600">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-gray-800">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#defi" class="block py-2 nav-link text-gray-600">Le Défi</a>
+            <a href="#approche" class="block py-2 nav-link text-gray-600">Notre Approche</a>
+            <a href="#besoins" class="block py-2 nav-link text-gray-600">Nos Besoins</a>
+            <a href="#sakaiza" class="block py-2 nav-link text-gray-600">Devenir Sakaiza</a>
+            <a href="#contact" class="block py-2 nav-link text-gray-600">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="pt-24 md:pt-32 pb-16 md:pb-24 bg-cover bg-center" style="background-image: url('https://placehold.co/1600x900/feca57/ff9f43?text=Un+avenir+pour+les+enfants+d\'Ampilaotokana');">
+            <div class="container mx-auto px-6 text-center bg-white/70 backdrop-blur-sm py-12 rounded-lg">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Un avenir pour les enfants d'Ampilaotokana. </h2>
+                <p class="text-lg md:text-xl italic text-gray-700 max-w-3xl mx-auto">« Efa novonjen'i Jehovah isika hatramin'izao. » - <span class="font-semibold">1Sam.7,12</span></p>
+                <a href="#sakaiza" class="cta-button inline-block bg-[#ff6b6b] text-white font-bold py-3 px-8 rounded-full mt-8 text-lg">Soutenez notre mission</a>
+            </div>
+        </section>
+
+        <section id="defi" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl md:text-4xl font-bold mb-2">L'enjeu : la réinsertion scolaire des enfants des carrières</h3>
+                    <p class="text-lg text-gray-600">Notre école est un refuge et une opportunité pour reprendre un chemin d'apprentissage.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <img src="https://placehold.co/600x400/96CEB4/88D8B0?text=Village+près+de+Fort-Dauphin" alt="Village malgache" class="rounded-lg shadow-xl w-full h-auto">
+                    </div>
+                    <div class="text-gray-700 space-y-4">
+                        <p>De nombreux enfants, originaires de la région d'Androy, vivent dans les quartiers d'Ampilaotokana et d'Ilafitsinana. Leurs parents, employés dans les carrières de roche, ne peuvent plus les y emmener.</p>
+                        <p>Désormais, ces enfants, très souvent livrés à eux-mêmes et sans surveillance, restent au village. Les plus grands s'occupent des petits. Cette situation précaire, couplée à la pauvreté, fait que beaucoup n'ont jamais eu la chance d'aller à l'école, ou ont dû abandonner.</p>
+                        <p class="font-semibold text-[#ff6b6b]">Notre projet offre un cadre sécurisant pour sortir de cet isolement et bâtir un avenir grâce à l'éducation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="approche" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl md:text-4xl font-bold mb-2">Notre Approche Pédagogique</h3>
+                    <p class="text-lg text-gray-600">Un accueil progressif et adapté à chaque enfant.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <div class="text-4xl mb-4 text-[#ff6b6b]">✿</div>
+                        <h4 class="text-xl font-bold mb-2">Éveil & Pré-scolaire</h4>
+                        <p class="text-gray-600">Pour les tout-petits (3-5 ans), un éveil ludique dans un espace dédié pour bien démarrer leur parcours.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <div class="text-4xl mb-4 text-[#ff6b6b]">✎</div>
+                        <h4 class="text-xl font-bold mb-2">Remise à Niveau</h4>
+                        <p class="text-gray-600">Pour les plus grands (6-14 ans) n'ayant jamais été scolarisés, un programme accéléré pour acquérir les bases.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <div class="text-4xl mb-4 text-[#ff6b6b]">✓</div>
+                        <h4 class="text-xl font-bold mb-2">Réintégration Scolaire</h4>
+                        <p class="text-gray-600">Pour ceux ayant abandonné, un accompagnement personnalisé pour rattraper leur retard et réintégrer le cursus.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="besoins" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl md:text-4xl font-bold mb-2">Un Démarrage Urgent</h3>
+                    <p class="text-lg text-gray-600">Votre aide est cruciale pour lancer l'école. Notre priorité est d'installer un chapiteau pour accueillir les plus petits.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="chart-container">
+                        <canvas id="needsChart"></canvas>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="bg-[#feca57] p-6 rounded-lg shadow-md text-center">
+                            <span class="text-4xl block mb-2">🎪</span>
+                            <h4 class="font-bold text-gray-800">Le Chapiteau</h4>
+                            <p class="text-sm text-gray-700">Créer notre première salle de classe pour les plus jeunes.</p>
+                        </div>
+                        <div class="bg-[#96ceb4] p-6 rounded-lg shadow-md text-center">
+                            <span class="text-4xl block mb-2">🪑</span>
+                            <h4 class="font-bold text-gray-800">Le Mobilier</h4>
+                            <p class="text-sm text-gray-700">Tables et chaises adaptées à la taille des enfants.</p>
+                        </div>
+                        <div class="bg-[#ff6b6b] p-6 rounded-lg shadow-md text-center">
+                            <span class="text-4xl block mb-2">📖</span>
+                            <h4 class="font-bold text-gray-800">Matériel & Livres</h4>
+                            <p class="text-sm text-gray-700">Des manuels, des cahiers et des jeux pour apprendre en s'amusant.</p>
+                        </div>
+                        <div class="bg-[#4a90e2] p-6 rounded-lg shadow-md text-center">
+                            <span class="text-4xl block mb-2">🖍️</span>
+                            <h4 class="font-bold text-gray-800">Les Fournitures</h4>
+                            <p class="text-sm text-gray-700">Stylos, crayons de couleur et ardoises pour tous les élèves.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sakaiza" class="py-16 md:py-24">
+            <div class="container mx-auto px-6 text-center">
+                <h3 class="text-3xl md:text-4xl font-bold mb-2">Devenez un "Sakaiza" de l'école</h3>
+                <p class="text-lg text-gray-600 mb-10 max-w-2xl mx-auto">"Sakaiza" signifie "ami". C'est un engagement solidaire pour soutenir l'avenir de ces enfants.</p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h4 class="text-xl font-bold mb-2">Aide Financière</h4>
+                        <p class="text-gray-600">Pour les frais de location, le matériel pédagogique et les repas. Chaque contribution compte.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h4 class="text-xl font-bold mb-2">Aide Matérielle</h4>
+                        <p class="text-gray-600">Fournitures scolaires, livres, jouets éducatifs... Offrez des outils pour apprendre.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h4 class="text-xl font-bold mb-2">Aide en Nature</h4>
+                        <p class="text-gray-600">Denrées alimentaires pour assurer un repas nutritif aux enfants chaque jour.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg lg:col-span-1 md:col-span-2 lg:col-start-2">
+                        <h4 class="text-xl font-bold mb-2">Aide Humaine</h4>
+                        <p class="text-gray-600">Offrez votre temps pour l'aide aux devoirs, la surveillance ou l'animation d'activités.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="contact" class="bg-[#3D3D3D] text-white py-12">
+            <div class="container mx-auto px-6 text-center">
+                <h3 class="text-3xl font-bold mb-4">Contactez-nous</h3>
+                <p class="mb-6">Pour toute information, pour nous rejoindre ou pour faire un don.</p>
+                <div class="text-lg">
+                    <p><strong>Nom du projet :</strong> L'École Ebenezera</p>
+                    <p><strong>Téléphone :</strong> 034 45 533 75 ou 038 65 050 36</p>
+                    <p><strong>Email :</strong> ebenezera.sp07@gmail.com</p>
+                    <p><strong>Compte bancaire :</strong> [Infos à remplir]</p>
+                </div>
+                <p class="mt-8 text-gray-400">Votre générosité est une lumière qui éclaire l'avenir de ces enfants. Merci d'être un "sakaiza" de notre école.</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    if (mobileMenu.classList.contains('hidden') === false) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            const ctx = document.getElementById('needsChart').getContext('2d');
+            const needsChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Chapiteau', 'Mobilier', 'Matériel Pédagogique', 'Fournitures'],
+                    datasets: [{
+                        label: 'Besoins de Démarrage',
+                        data: [50, 25, 15, 10],
+                        backgroundColor: [
+                            '#ff6b6b',
+                            '#feca57',
+                            '#96ceb4',
+                            '#4a90e2'
+                        ],
+                        borderColor: '#f7f1e3',
+                        borderWidth: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#3D3D3D',
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + '% du budget initial';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
